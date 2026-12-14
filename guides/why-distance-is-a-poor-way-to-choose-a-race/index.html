@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Distance says how far. Time and climbing say how hard. Here is how to compare races on those instead." />
+<link rel="canonical" href="https://cadencesports.ca/guides/why-distance-is-a-poor-way-to-choose-a-race/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cadence Race Fit" />
+<meta property="og:title" content="Is This Race Too Hard for You? Why Distance Is a Poor Way to Choose | Cadence Race Fit" />
+<meta property="og:description" content="Distance says how far. Time and climbing say how hard. Here is how to compare races on those instead." />
+<meta property="og:url" content="https://cadencesports.ca/guides/why-distance-is-a-poor-way-to-choose-a-race/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://cadencesports.ca/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Cadence: Know if a race fits you before you sign up. A predicted finish range and a fit verdict for any race, from your own numbers." />
+<meta name="twitter:image" content="https://cadencesports.ca/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script async src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="EA98CEEC-6501-4A61-B501-E230371667DA"></script>
+<!-- Cross-document View Transitions — see index.html's own comment on
+     this same tag for why. -->
+<meta name="view-transition" content="same-origin">
+<title>Is This Race Too Hard for You? Why Distance Is a Poor Way to Choose | Cadence Race Fit</title>
+<script>
+  // Must run before first paint — see theme-toggle.js's own comment.
+  (function () {
+    try {
+      var t = localStorage.getItem('cadence-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens transcribed exactly from ios/Cadence/Theme.swift, same as every
+     other page on this site — one shared palette. */
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-alt: #F0F0F0;
+    --divider: #E2E2E2;
+    --text: #141414;
+    --body-text: #3A3A3A;
+    --meta: #6E6E6E;
+    --label: #4A4A4A;
+    --good: #2F6A48;
+    --accent: #141414;
+    --on-accent: #FFFFFF;
+    --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C0C0C;
+      --surface: #1A1A1A;
+      --surface-alt: #131313;
+      --divider: #2E2E2E;
+      --text: #F5F5F5;
+      --body-text: #D0D0D0;
+      --meta: #8A8A8A;
+      --label: #B5B5B5;
+      --good: #5FBF8F;
+      --accent: #F5F5F5;
+      --on-accent: #000000;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C0C0C;
+    --surface: #1A1A1A;
+    --surface-alt: #131313;
+    --divider: #2E2E2E;
+    --text: #F5F5F5;
+    --body-text: #D0D0D0;
+    --meta: #8A8A8A;
+    --label: #B5B5B5;
+    --good: #5FBF8F;
+    --accent: #F5F5F5;
+    --on-accent: #000000;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  /* Always reserve the vertical scrollbar's space, even on a page short
+     enough it doesn't need to scroll — otherwise this page and one that
+     does scroll end up with different available widths, and everything
+     centered in the body, nav included, visibly shifts a few pixels
+     between them. */
+  html { overflow-y: scroll; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  /* 1080px to match every other page — nav lives inside main, so main's
+     own max-width is what nav's visible width tracks. No top padding: nav
+     must sit flush with the very top of the page at rest. */
+  main {
+    width: 100%;
+    max-width: 1080px;
+    padding: 0 20px 64px;
+  }
+  .content {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* Nav/brand/footer styling lives in the shared /nav.css (linked in
+     <head>), not here — see that file's own header comment for why. */
+
+  h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .lede {
+    color: var(--body-text);
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 auto 32px;
+    max-width: 56ch;
+    text-align: center;
+  }
+
+  /* Guide pages: one reading column, same tokens as every page. */
+  /* --warn transcribed from Theme.swift (cadenceWarn); the other pages do not need it. */
+  :root { --warn: #A9791F; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn: #C9A227; } }
+  :root[data-theme="dark"] { --warn: #C9A227; }
+  .guide { max-width: 700px; margin: 0 auto 56px; }
+  .crumb { font-size: 13px; color: var(--meta); margin: 0 0 10px; text-align: left; }
+  .crumb a { color: var(--label); text-decoration: none; }
+  .guide h1 { text-align: left; font-size: 30px; margin: 0 0 10px; text-wrap: balance; }
+  .guide .lede { text-align: left; margin: 0 0 14px; max-width: none; font-size: 16px; }
+  .byline { font-size: 12.5px; color: var(--meta); margin: 0 0 22px; }
+  .guide h2 { font-size: 20px; line-height: 1.3; margin: 34px 0 10px; letter-spacing: -0.005em; text-wrap: balance; }
+  .guide p { color: var(--body-text); font-size: 15.5px; line-height: 1.65; margin: 0 0 14px; }
+  .guide ul.plain { color: var(--body-text); font-size: 15.5px; line-height: 1.65; margin: 0 0 14px; padding-left: 20px; }
+  .answer { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .answer .k { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--good); margin-bottom: 6px; }
+  .guide .answer p { margin: 0; color: var(--text); }
+  .formula { background: var(--surface-alt); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.6; color: var(--text); font-variant-numeric: tabular-nums; margin: 0 0 14px; }
+  .chart { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; padding: 16px 16px 12px; margin: 16px 0 8px; }
+  .chart h3 { font-size: 14px; margin: 0 0 2px; }
+  .chart .sub { font-size: 12.5px; color: var(--meta); margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; color: var(--body-text); }
+  .row .lab { line-height: 1.25; }
+  .row .lab small { display: block; color: var(--meta); font-size: 11.5px; }
+  .track { background: var(--surface-alt); border-radius: 6px; height: 22px; overflow: hidden; }
+  .bar { height: 100%; border-radius: 6px; background: var(--meta); }
+  .bar.warn { background: var(--warn); }
+  .bar.dark { background: var(--accent); }
+  .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+  .grp { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--meta); margin: 12px 0 2px; }
+  .guide .note { font-size: 12.5px; color: var(--meta); line-height: 1.5; margin: 10px 0 0; }
+  .assume { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .assume li { font-size: 12px; color: var(--label); background: var(--surface-alt); border-radius: 999px; padding: 4px 10px; }
+  .cta { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; padding: 18px; margin: 30px 0 8px; display: grid; gap: 10px; }
+  .cta h3 { margin: 0; font-size: 17px; }
+  .guide .cta p { margin: 0; font-size: 14.5px; }
+  .btn { justify-self: start; background: var(--accent); color: var(--on-accent); border-radius: 10px; padding: 10px 16px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+  .rel { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; padding: 14px 16px; text-decoration: none; }
+  .rel b { display: block; color: var(--text); font-size: 15px; line-height: 1.3; margin-bottom: 4px; }
+  .rel span { color: var(--meta); font-size: 13px; line-height: 1.45; }
+  .guide .disc { font-size: 12.5px; color: var(--meta); line-height: 1.5; margin-top: 26px; border-top: 1px solid var(--divider); padding-top: 14px; }
+  @media (max-width: 460px) { .guide h1 { font-size: 25px; } .row { grid-template-columns: 112px 1fr 52px; } }
+</style>
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+  <main>
+    <nav>
+      <a class="nav-brand-link" href="/">
+        <div class="brand">
+          <!-- Three round-capped diagonal strides, the last one lit — per
+               Theme.swift's CadenceMark construction spec (32-unit grid). -->
+          <svg viewBox="0 0 32 32" role="img" aria-label="Cadence">
+            <line x1="4.5" y1="27" x2="9.5" y2="13" stroke="var(--meta)" stroke-width="5" stroke-linecap="round" opacity="0.55"></line>
+            <line x1="13.5" y1="23" x2="18.5" y2="9" stroke="var(--meta)" stroke-width="5" stroke-linecap="round" opacity="0.5"></line>
+            <line x1="22.5" y1="19" x2="27.5" y2="5" stroke="var(--good)" stroke-width="5" stroke-linecap="round"></line>
+          </svg>
+          <span class="brand-word">cadence</span>
+        </div>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links" id="nav-links">
+        <a href="/features/">Features</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/guides/">Guides</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/release-notes/">Release Notes</a>
+        <a href="/support/">Support</a>
+      </div>
+        <div class="theme-toggle" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" aria-label="System appearance" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 000 18z" fill="currentColor"></path></svg>
+          </button>
+          <button type="button" data-theme-choice="light" aria-label="Light appearance" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          </button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark appearance" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+          </button>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg class="bars" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </nav>
+    <div class="content">
+
+    <article class="guide">
+      <div class="crumb"><a href="/guides/">Guides</a></div>
+      <h1>Is This Race Too Hard for You? Why Distance Is a Poor Way to Choose</h1>
+      <p class="lede">Distance says how far. Time and climbing say how hard. Here is how to compare races on those instead.</p>
+      <div class="byline">Updated December 2026 &middot; 5 min read</div>
+      <div class="answer"><div class="k">The short answer</div><p>Distance says how far you go. It does not say how long you are out there or how hard the route is. Compare races on the time you will be moving and the climbing, then check both against the longest effort you have done lately.</p></div>
+      <h2>The same distance can be two different races</h2>
+      <p>Take a 100 km ride at a steady 190 W. Spread the climbing out and the time changes a lot.</p>
+      <div class="chart" role="img" aria-label="The same 190 watts over 100 kilometres: 3.2 hours flat, 3.9 hours with 1,500 metres of climbing, 4.6 hours with 2,500 metres.">
+        <h3>The same 190 W over 100 km</h3><div class="sub">Ride time by amount of climbing</div>
+        <div class="row"><div class="lab">Flat<small>0 m climbing</small></div><div class="track"><div class="bar " style="width:70.4%"></div></div><div class="val">3.2 h</div></div><div class="row"><div class="lab">Rolling<small>1,500 m climbing</small></div><div class="track"><div class="bar warn" style="width:86.4%"></div></div><div class="val">3.9 h</div></div><div class="row"><div class="lab">Hilly<small>2,500 m climbing</small></div><div class="track"><div class="bar dark" style="width:100.0%"></div></div><div class="val">4.6 h</div></div>
+        <ul class="assume"><li>75 kg rider</li><li>Hands on the hoods</li><li>Road tyres</li><li>No wind</li><li>Climbing spread evenly</li></ul>
+        <p class="note">A simplified sum, to show the size of the effect. Real courses have descents, so no single route will match it.</p>
+      </div>
+      <p>The hilly version takes about 80 minutes longer than the flat one. It is one distance and two quite different days.</p>
+      <h2>Running is the same story</h2>
+      <p>Researchers have measured how much energy running costs on a slope. At the same effort, a steady 3% climb slows a runner by about 17% per kilometre. A 3% descent is faster, by about 15%, but not by as much as the climb costs. A course with the same amount up and down is therefore slightly slower than a flat one.</p>
+      <div class="chart" role="img" aria-label="Pace factor at the same effort: down 3 percent 0.85, flat 1.00, up 2 percent 1.11, up 3 percent 1.17, up 5 percent 1.30.">
+        <h3>Time per kilometre at the same effort</h3><div class="sub">Compared with flat running (1.00)</div>
+        <div class="row"><div class="lab">Down 3%<small>faster</small></div><div class="track"><div class="bar " style="width:65.4%"></div></div><div class="val">0.85&times;</div></div><div class="row"><div class="lab">Flat<small></small></div><div class="track"><div class="bar " style="width:76.9%"></div></div><div class="val">1.00&times;</div></div><div class="row"><div class="lab">Up 2%<small></small></div><div class="track"><div class="bar warn" style="width:85.4%"></div></div><div class="val">1.11&times;</div></div><div class="row"><div class="lab">Up 3%<small></small></div><div class="track"><div class="bar warn" style="width:90.0%"></div></div><div class="val">1.17&times;</div></div><div class="row"><div class="lab">Up 5%<small></small></div><div class="track"><div class="bar dark" style="width:100.0%"></div></div><div class="val">1.30&times;</div></div>
+        <p class="note">From Minetti and colleagues' published measurements of the energy cost of running on a slope (2002). The numbers are for steady slopes. Real courses mix them.</p>
+      </div>
+      <h2>Longer is more than proportionally longer</h2>
+      <p>A well-known rule of thumb for runners, Riegel's formula, says that doubling the distance takes about 2.08 times as long, not 2 times, because you slow down as the effort lasts. A marathon is a harder day than two half marathons back to back would suggest.</p>
+      <h2>Four questions to ask before you enter</h2>
+      <ul class="plain">
+        <li>How long will I be out there at a realistic pace?</li>
+        <li>How many metres of climbing are there for each kilometre?</li>
+        <li>What is the longest effort I have done in the last couple of months?</li>
+        <li>Can I shorten the plan: is there a shorter route, or a later date?</li>
+      </ul>
+      <p>If the first two answers are much bigger than the third, the race is probably a stretch, whatever the distance on the poster says.</p>
+      <div class="cta"><h3>Check a race against your own numbers</h3><p>Cadence puts those four questions into one fit verdict and a predicted finish range for each race, using the race&rsquo;s real distance and climbing, with where each figure came from shown beside it.</p><a class="btn" href="https://apps.apple.com/ca/app/id6820738411">Get Cadence on the App Store</a></div>
+      <h2>Related guides</h2>
+      <div class="related"><a class="rel" href="/guides/does-a-gran-fondo-fit-you/"><b>How to Tell if a Gran Fondo Fits Your Fitness</b><span>Look past the distance: how long you will be riding, how much climbing there is, and what you have already ridden.</span></a><a class="rel" href="/guides/gran-fondo-finish-time-from-ftp/"><b>How to Estimate Your Gran Fondo Finish Time From Your FTP</b><span>Your FTP gives you the power. The course decides how fast that power moves you.</span></a></div>
+      <p class="disc">Race-time estimates are estimates, not coaching or medical advice. Cadence is new, and its ranges are estimates that have not yet been checked against many real results.</p>
+    </article>
+    </div>
+    <footer>
+      <span>&copy; 2026 Cadence Sports Race Prediction Inc.</span>
+      <div class="foot-links">
+        <a href="/support/">Support</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+<script src="/theme-toggle.js"></script>
+</body>
+</html>
