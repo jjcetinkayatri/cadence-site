@@ -155,6 +155,7 @@
   .cap { font-size: 12.5px; color: var(--meta); margin: 0 2px 6px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .legend { display: flex; gap: 14px; align-items: center; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .dot.sq { border-radius: 2px; }
   .races svg { display: block; width: 100%; height: auto; }
   .races svg text { fill: var(--meta); font-family: inherit; }
   .land { fill: var(--divider); stroke: var(--surface); stroke-width: 0.6; }
@@ -240,7 +241,7 @@
         <button class="tab" type="button" role="tab" data-v="season" aria-selected="false">Season</button>
       </div>
       <div class="card">
-        <div class="cap"><span id="cap">75 races</span><span class="legend"><span><i class="dot" style="background:var(--good)"></i>Run</span><span><i class="dot" style="background:var(--accent)"></i>Ride</span></span></div>
+        <div class="cap"><span id="cap">75 races</span><span class="legend"><span><i class="dot" style="background:var(--good)"></i>Run</span><span><i class="dot sq" style="background:var(--accent)"></i>Ride</span></span></div>
         <div id="regions" class="grp" style="margin:4px 0 8px"></div>
         <svg id="svg" role="img" aria-label="Chart of the hand-checked races"></svg>
       </div>
@@ -298,15 +299,19 @@
   }
   // Dots keep at least a 4.5px radius on screen, so a phone-width map still has tappable dots.
   function dotRadius() { return Math.max(5.5, 4.5 * 960 / (svg.clientWidth || 960)); }
+  // Run is a circle and ride is a rounded square of the same area, so the sport never rests on colour alone.
   function points(parent, px, py) {
-    var rad = dotRadius();
+    var rad = dotRadius(), side = rad * 1.75;
     DATA.forEach(function (d) {
-      var shown = ok(d), sel = d.id === state.sel;
-      var c = node('circle', {
-        'class': 'pt', tabindex: shown ? 0 : -1, role: 'button', cx: px(d), cy: py(d), r: rad, fill: fill(d.t),
+      var shown = ok(d), sel = d.id === state.sel, cx = px(d), cy = py(d);
+      var attrs = {
+        'class': 'pt', tabindex: shown ? 0 : -1, role: 'button', fill: fill(d.t),
         'fill-opacity': shown ? 0.9 : 0.08, stroke: sel ? 'var(--text)' : 'var(--surface)', 'stroke-width': sel ? 2.5 : 0.8,
-        'aria-label': d.n + ', ' + d.l + ', ' + num(d.k, 1) + ' kilometres, ' + num(d.g) + ' metres of climbing'
-      }, parent);
+        'aria-label': d.n + ', ' + d.l + ', ' + (d.t === 'run' ? 'run' : 'ride') + ', ' + num(d.k, 1) + ' kilometres, ' + num(d.g) + ' metres of climbing'
+      };
+      var c = d.t === 'run'
+        ? node('circle', Object.assign({ cx: cx, cy: cy, r: rad }, attrs), parent)
+        : node('rect', Object.assign({ x: cx - side / 2, y: cy - side / 2, width: side, height: side, rx: side * 0.2 }, attrs), parent);
       if (!shown) c.style.pointerEvents = 'none';
       var t = node('title', {}, c); t.textContent = d.n + ' · ' + d.l;
       c.addEventListener('click', function () { state.sel = d.id; render(); });
