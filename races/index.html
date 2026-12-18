@@ -176,6 +176,19 @@
   .races .disc { font-size: 12.5px; color: var(--meta); line-height: 1.5; margin-top: 20px; border-top: 1px solid var(--divider); padding-top: 14px; }
   .races .disc a { color: var(--label); }
   @media (max-width: 520px) { .races h1 { font-size: 24px; } .detail { grid-template-columns: 1fr; } }
+
+  .mapbox { position: relative; border-radius: 12px; overflow: hidden; }
+  .mapctl { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .mapctl button { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--divider); background: var(--surface); color: var(--text); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+  .mapfit { position: absolute; left: 10px; top: 10px; border: 1px solid var(--divider); background: var(--surface); color: var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .mapctl button:focus-visible, .mapfit:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+  .mapscale { position: absolute; left: 12px; bottom: 8px; display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--meta); }
+  .mapscale b { display: block; height: 4px; border: 1.5px solid var(--meta); border-top: 0; }
+  .maphint { font-size: 11.5px; color: var(--meta); margin: 6px 2px 0; }
+  .races .mapbox svg { cursor: grab; }
+  .races .mapbox svg:active { cursor: grabbing; }
+  @media (hover: none) { .maphint { display: none; } }
+  .borders { fill: none; stroke: var(--meta); stroke-opacity: 0.55; stroke-width: 0.7; }
 </style>
 <link rel="stylesheet" href="/nav.css">
 </head>
@@ -241,9 +254,13 @@
         <button class="tab" type="button" role="tab" data-v="season" aria-selected="false">Season</button>
       </div>
       <div class="card">
-        <div class="cap"><span id="cap">102 races</span><span class="legend"><span><i class="dot" style="background:var(--good)"></i>Run</span><span><i class="dot sq" style="background:var(--accent)"></i>Ride</span></span></div>
+        <div class="cap"><span id="cap">102 races</span><span class="legend"><span><i class="dot" style="background:var(--good)"></i>Run</span><span><i class="dot sq" style="background:var(--accent)"></i>Ride</span><span id="legcl"><i class="dot" style="background:var(--accent);width:14px;height:14px"></i>Several races</span></span></div>
         <div id="regions" class="grp" style="margin:4px 0 8px"></div>
-        <svg id="svg" role="img" aria-label="Chart of the hand-checked races"></svg>
+        <div class="mapbox"><svg id="svg" role="img" aria-label="Chart of the hand-checked races"></svg>
+          <button class="mapfit" id="fit" type="button">Fit to these races</button>
+          <div class="mapctl" id="mapctl"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button></div>
+          <div class="mapscale" id="mapscale"></div></div>
+        <p class="maphint" id="maphint">Drag to move the map. Hold Ctrl or &#8984; and scroll to zoom. Select a numbered bubble to open it.</p>
       </div>
       <div class="detail" id="detail"><div><b>102 races</b><div class="m">Turn on JavaScript for the map and charts. Every race is in the list below.</div></div></div>
       <details class="listing"><summary>All races as a list</summary><ul class="plain"><li><a href="https://go.cadencesports.ca/race/seville-marathon">Zurich Maratón de Sevilla<span>21 Feb 2027 &middot; Seville, Spain</span></a></li><li><a href="https://go.cadencesports.ca/race/tokyo-marathon">Tokyo Marathon<span>7 Mar 2027 &middot; Tokyo, Japan</span></a></li><li><a href="https://go.cadencesports.ca/race/lisbon-half-marathon">EDP Lisbon Half Marathon<span>7 Mar 2027 &middot; Lisbon, Portugal</span></a></li><li><a href="https://go.cadencesports.ca/race/gran-fondo-strade-bianche">Gran Fondo Strade Bianche<span>7 Mar 2027 &middot; Siena, Italy</span></a></li><li><a href="https://go.cadencesports.ca/race/mid-south-gravel">The Mid South<span>13 Mar 2027 &middot; Stillwater, OK</span></a></li><li><a href="https://go.cadencesports.ca/race/barcelona-marathon">Zurich Marató Barcelona<span>14 Mar 2027 &middot; Barcelona, Spain</span></a></li><li><a href="https://go.cadencesports.ca/race/bath-half-marathon">GetPRO Bath Half<span>14 Mar 2027 &middot; Bath, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/nyc-half-marathon">United Airlines NYC Half<span>21 Mar 2027 &middot; New York, NY</span></a></li><li><a href="https://go.cadencesports.ca/race/prague-half-marathon">Generali Prague Half Marathon<span>3 Apr 2027 &middot; Prague, Czechia</span></a></li><li><a href="https://go.cadencesports.ca/race/paris-marathon">ASICS Marathon de Paris<span>4 Apr 2027 &middot; Paris, France</span></a></li><li><a href="https://go.cadencesports.ca/race/brighton-marathon">Brighton Marathon<span>4 Apr 2027 &middot; Brighton, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/paris-roubaix-challenge">Paris-Roubaix Challenge<span>10 Apr 2027 &middot; Roubaix area, France</span></a></li><li><a href="https://go.cadencesports.ca/race/zurich-marathon">Zurich Marathon<span>11 Apr 2027 &middot; Zurich, Switzerland</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-san-diego-60">GranFondo San Diego — 60 mi<span>18 Apr 2027 &middot; San Diego, CA</span></a></li><li><a href="https://go.cadencesports.ca/race/manchester-marathon">adidas Manchester Marathon<span>18 Apr 2027 &middot; Manchester, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/vienna-city-marathon">Vienna City Marathon<span>18 Apr 2027 &middot; Vienna, Austria</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-san-diego-100">GranFondo San Diego — 100 mi<span>18 Apr 2027 &middot; San Diego, CA</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-san-diego-35">GranFondo San Diego — 35 mi<span>18 Apr 2027 &middot; San Diego, CA</span></a></li><li><a href="https://go.cadencesports.ca/race/boston-marathon">Boston Marathon<span>19 Apr 2027 &middot; Boston, MA</span></a></li><li><a href="https://go.cadencesports.ca/race/dirty-reiver">Dirty Reiver<span>24 Apr 2027 &middot; Kielder Forest, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/bergen-city-marathon">Bergen City Marathon<span>24 Apr 2027 &middot; Bergen, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/mallorca-312">Mallorca 312<span>24 Apr 2027 &middot; Playa de Muro, Spain</span></a></li><li><a href="https://go.cadencesports.ca/race/london-marathon">TCS London Marathon<span>25 Apr 2027 &middot; London, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/belfast-city-marathon">Belfast City Marathon<span>2 May 2027 &middot; Belfast, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/bmo-vancouver-half-marathon">BMO Vancouver Half Marathon<span>2 May 2027 &middot; Vancouver, BC</span></a></li><li><a href="https://go.cadencesports.ca/race/bmo-vancouver-marathon">BMO Vancouver Marathon<span>2 May 2027 &middot; Vancouver, BC</span></a></li><li><a href="https://go.cadencesports.ca/race/helsinki-half-marathon">Helsinki Half Marathon<span>8 May 2027 &middot; Helsinki, Finland</span></a></li><li><a href="https://go.cadencesports.ca/race/helsinki-city-marathon">Helsinki City Marathon<span>8 May 2027 &middot; Helsinki, Finland</span></a></li><li><a href="https://go.cadencesports.ca/race/etape-caledonia">Etape Caledonia<span>9 May 2027 &middot; Pitlochry, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/copenhagen-marathon">Copenhagen Marathon<span>9 May 2027 &middot; Copenhagen, Denmark</span></a></li><li><a href="https://go.cadencesports.ca/race/geneva-marathon">Generali Geneva Marathon<span>9 May 2027 &middot; Geneva, Switzerland</span></a></li><li><a href="https://go.cadencesports.ca/race/goteborgsvarvet">Göteborgsvarvet<span>22 May 2027 &middot; Gothenburg, Sweden</span></a></li><li><a href="https://go.cadencesports.ca/race/nove-colli">Gran Fondo Nove Colli<span>23 May 2027 &middot; Cesenatico, Italy</span></a></li><li><a href="https://go.cadencesports.ca/race/stockholm-marathon">Stockholm Marathon<span>29 May 2027 &middot; Stockholm, Sweden</span></a></li><li><a href="https://go.cadencesports.ca/race/edinburgh-marathon">Edinburgh Marathon<span>30 May 2027 &middot; Edinburgh, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/ottawa-marathon">Tamarack Ottawa Marathon<span>30 May 2027 &middot; Ottawa, ON</span></a></li><li><a href="https://go.cadencesports.ca/race/edinburgh-half-marathon">Edinburgh Half Marathon (Festival)<span>30 May 2027 &middot; Edinburgh to Musselburgh, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/ottawa-half-marathon">Ottawa Half Marathon<span>30 May 2027 &middot; Ottawa, ON</span></a></li><li><a href="https://go.cadencesports.ca/race/unbound-gravel-200">Unbound Gravel 200<span>5 Jun 2027 &middot; Emporia, KS</span></a></li><li><a href="https://go.cadencesports.ca/race/la-stelvio-santini">La Stelvio Santini<span>6 Jun 2027 &middot; Bormio, Italy</span></a></li><li><a href="https://go.cadencesports.ca/race/nordsjorittet-87">Nordsjørittet 87 km<span>12 Jun 2027 &middot; Egersund, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/nordsjorittet-40">Nordsjørittet 40 km<span>12 Jun 2027 &middot; Nærbø, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/lopebirken-12">LøpeBirken 12 km<span>12 Jun 2027 &middot; Lillehammer, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/birken-mountain-marathon-42">Birken Mountain Marathon 42 km<span>12 Jun 2027 &middot; Lillehammer, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/birkebeinerlopet-21">Birkebeinerløpet 21 km<span>12 Jun 2027 &middot; Lillehammer, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/ultrabirken-60">UltraBirken 60 km<span>12 Jun 2027 &middot; Lillehammer, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/nordsjolopet-87">Nordsjøløpet 87 km<span>12 Jun 2027 &middot; Egersund, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/vatternrundan">Vätternrundan<span>18 Jun 2027 &middot; Motala, Sweden</span></a></li><li><a href="https://go.cadencesports.ca/race/styrkeproven-trondheim-oslo">Styrkeprøven (Trondheim-Oslo)<span>19 Jun 2027 &middot; Trondheim, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/midnight-sun-marathon">Midnight Sun Marathon<span>19 Jun 2027 &middot; Tromsø, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/midnight-sun-half-marathon">Midnight Sun Half Marathon<span>19 Jun 2027 &middot; Tromsø, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/sportful-dolomiti-race">Sportful Dolomiti Race<span>20 Jun 2027 &middot; Feltre, Italy</span></a></li><li><a href="https://go.cadencesports.ca/race/letape-denmark">L&#x27;Étape Denmark<span>26 Jun 2027 &middot; Viborg, Denmark</span></a></li><li><a href="https://go.cadencesports.ca/race/la-marmotte-granfondo-alpes">La Marmotte Granfondo Alpes<span>27 Jun 2027 &middot; Bourg d&#x27;Oisans, France</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-badlands-163">TransRockies Gran Fondo Badlands — Brontosaurus 163 km<span>3 Jul 2027 &middot; Drumheller, AB</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-badlands-100">TransRockies Gran Fondo Badlands — T-Rex 100 km<span>3 Jul 2027 &middot; Drumheller, AB</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-badlands-75">TransRockies Gran Fondo Badlands — Triceratops 75 km<span>4 Jul 2027 &middot; Drumheller, AB</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-badlands-50">TransRockies Gran Fondo Badlands — Velociraptor 50 km<span>4 Jul 2027 &middot; Drumheller, AB</span></a></li><li><a href="https://go.cadencesports.ca/race/maratona-dles-dolomites">Maratona dles Dolomites<span>4 Jul 2027 &middot; Corvara / Alta Badia, Italy</span></a></li><li><a href="https://go.cadencesports.ca/race/gfny-nyborg-long">GFNY Nyborg (long route)<span>8 Aug 2027 &middot; Nyborg, Denmark</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-lac-megantic-130">Gran Fondo Lac-Mégantic — Mont-Mégantic 130 km<span>14 Aug 2027 &middot; Lac-Mégantic, QC</span></a></li><li><a href="https://go.cadencesports.ca/race/ultravasan-90">Ultravasan 90<span>21 Aug 2027 &middot; Sälen, Sweden</span></a></li><li><a href="https://go.cadencesports.ca/race/reykjavik-half-marathon">Reykjavik Half Marathon<span>21 Aug 2027 &middot; Reykjavik, Iceland</span></a></li><li><a href="https://go.cadencesports.ca/race/reykjavik-marathon">Reykjavik Marathon<span>21 Aug 2027 &middot; Reykjavik, Iceland</span></a></li><li><a href="https://go.cadencesports.ca/race/stavanger-half-marathon">Stavanger Half Marathon<span>28 Aug 2027 &middot; Stavanger, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/gravelbirken-100">GravelBirken 100<span>28 Aug 2027 &middot; Lillehammer, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/helsinki-gran-fondo-160">Helsinki Gran Fondo 160K<span>28 Aug 2027 &middot; Helsinki, Finland</span></a></li><li><a href="https://go.cadencesports.ca/race/helsinki-gran-fondo-100">Helsinki Gran Fondo 100K<span>28 Aug 2027 &middot; Helsinki, Finland</span></a></li><li><a href="https://go.cadencesports.ca/race/stavanger-marathon">Stavanger Marathon<span>28 Aug 2027 &middot; Stavanger, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/oetztaler-radmarathon">Ötztaler Radmarathon<span>29 Aug 2027 &middot; Sölden, Austria</span></a></li><li><a href="https://go.cadencesports.ca/race/bornholm-rundt">Bornholm Rundt på Cykel<span>29 Aug 2027 &middot; Bornholm, Denmark</span></a></li><li><a href="https://go.cadencesports.ca/race/sydney-marathon">Sydney Marathon<span>29 Aug 2027 &middot; Sydney, Australia</span></a></li><li><a href="https://go.cadencesports.ca/race/trondheim-marathon">Trondheim Maraton<span>4 Sep 2027 &middot; Trondheim, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/trondheim-half-marathon">Trondheim Halvmaraton<span>4 Sep 2027 &middot; Trondheim, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/great-north-run">AJ Bell Great North Run<span>12 Sep 2027 &middot; South Shields, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/oslo-marathon">Oslo Marathon<span>18 Sep 2027 &middot; Oslo, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/oslo-half-marathon">Oslo Half Marathon<span>18 Sep 2027 &middot; Oslo, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/oslo-10k">Oslo 10K<span>18 Sep 2027 &middot; Oslo, Norway</span></a></li><li><a href="https://go.cadencesports.ca/race/belfast-half-marathon">Belfast Half Marathon<span>19 Sep 2027 &middot; Belfast, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/copenhagen-half-marathon">Copenhagen Half Marathon<span>19 Sep 2027 &middot; Copenhagen, Denmark</span></a></li><li><a href="https://go.cadencesports.ca/race/berlin-marathon">BMW Berlin Marathon<span>26 Sep 2027 &middot; Berlin, Germany</span></a></li><li><a href="https://go.cadencesports.ca/race/hca-half-marathon">HCA Half Marathon<span>26 Sep 2027 &middot; Odense, Denmark</span></a></li><li><a href="https://go.cadencesports.ca/race/hca-marathon">HCA Marathon<span>26 Sep 2027 &middot; Odense, Denmark</span></a></li><li><a href="https://go.cadencesports.ca/race/cardiff-half-marathon">Cardiff Half Marathon<span>3 Oct 2027 &middot; Cardiff, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/vantaa-half-marathon">Vantaan Maraton Half Marathon<span>9 Oct 2027 &middot; Vantaa, Finland</span></a></li><li><a href="https://go.cadencesports.ca/race/vantaa-marathon">Vantaan Maraton<span>9 Oct 2027 &middot; Vantaa, Finland</span></a></li><li><a href="https://go.cadencesports.ca/race/chicago-marathon">Chicago Marathon<span>10 Oct 2027 &middot; Chicago, IL</span></a></li><li><a href="https://go.cadencesports.ca/race/melbourne-marathon">Melbourne Marathon<span>10 Oct 2027 &middot; Melbourne, Australia</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-hincapie-gran">Gran Fondo Hincapie — Gran 85 mi<span>16 Oct 2027 &middot; Greenville, SC</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-hincapie-piccolo">Gran Fondo Hincapie — Piccolo 15 mi<span>16 Oct 2027 &middot; Greenville, SC</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-hincapie-medio">Gran Fondo Hincapie — Medio 60 mi<span>16 Oct 2027 &middot; Greenville, SC</span></a></li><li><a href="https://go.cadencesports.ca/race/gf-hincapie-grandito">Gran Fondo Hincapie — Grandito 70 mi<span>16 Oct 2027 &middot; Greenville, SC</span></a></li><li><a href="https://go.cadencesports.ca/race/ljubljana-marathon">NLB Ljubljana Marathon<span>17 Oct 2027 &middot; Ljubljana, Slovenia</span></a></li><li><a href="https://go.cadencesports.ca/race/toronto-waterfront-marathon">TCS Toronto Waterfront Marathon<span>17 Oct 2027 &middot; Toronto, ON</span></a></li><li><a href="https://go.cadencesports.ca/race/amsterdam-marathon">TCS Amsterdam Marathon<span>17 Oct 2027 &middot; Amsterdam, Netherlands</span></a></li><li><a href="https://go.cadencesports.ca/race/yorkshire-marathon">Altra Yorkshire Marathon<span>17 Oct 2027 &middot; York, UK</span></a></li><li><a href="https://go.cadencesports.ca/race/toronto-waterfront-half-marathon">TCS Toronto Waterfront Half Marathon<span>17 Oct 2027 &middot; Toronto, ON</span></a></li><li><a href="https://go.cadencesports.ca/race/dublin-marathon">Irish Life Dublin Marathon<span>24 Oct 2027 &middot; Dublin, Ireland</span></a></li><li><a href="https://go.cadencesports.ca/race/frankfurt-marathon">Mainova Frankfurt Marathon<span>31 Oct 2027 &middot; Frankfurt, Germany</span></a></li><li><a href="https://go.cadencesports.ca/race/nyc-marathon">TCS New York City Marathon<span>7 Nov 2027 &middot; New York, NY</span></a></li><li><a href="https://go.cadencesports.ca/race/auckland-marathon">Auckland Marathon<span>7 Nov 2027 &middot; Auckland, New Zealand</span></a></li><li><a href="https://go.cadencesports.ca/race/auckland-half-marathon">Auckland Half Marathon<span>7 Nov 2027 &middot; Auckland, New Zealand</span></a></li></ul></details>
@@ -280,13 +297,7 @@
   function num(n, d) { return n.toLocaleString('en-US', { maximumFractionDigits: d || 0 }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fmtDate(s) { var p = s.split('-'); return +p[2] + ' ' + MON[+p[1] - 1] + ' ' + p[0]; }
-  function inRegion(x) {
-    if (state.view !== 'map' || state.region === 'world') return true;
-    if (state.region === 'ca') return x.r === 'ca';
-    if (state.region === 'us') return x.r === 'us';
-    return x.r === 'xx' && x.la >= 34 && x.la <= 71 && x.lo >= -25 && x.lo <= 32;
-  }
-  function ok(x) { return (state.r === 'all' || x.r === state.r) && (state.t === 'all' || x.t === state.t) && inRegion(x); }
+  function ok(x) { return (state.r === 'all' || x.r === state.r) && (state.t === 'all' || x.t === state.t); }
   function fill(t) { return t === 'run' ? 'var(--good)' : 'var(--accent)'; }
   function node(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
@@ -330,24 +341,138 @@
       c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state.sel = d.id; render(); } });
     });
   }
-  function drawMap() {
-    var W = 960, H = state.region === 'world' ? 470 : 520, G = window.CadenceGeo;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '';
-    if (!land || !G) { text(svg, W / 2, H / 2, 'Loading the map…', { 'text-anchor': 'middle', 'font-size': 14 }); return; }
-    var proj;
-    if (state.region === 'world') proj = G.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], { type: 'Sphere' });
-    else {
-      var b = REGIONS[state.region].box;
-      proj = G.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], { type: 'MultiPoint', coordinates: [[b[0][0], b[0][1]], [b[1][0], b[0][1]], [b[1][0], b[1][1]], [b[0][0], b[1][1]]] });
-    }
-    node('path', { 'class': 'land', d: G.geoPath(proj)(G.feature(land, land.objects.land)) }, svg);
-    var g = node('g', {}, svg);
-    points(g, function (d) { return proj([d.lo, d.la])[0]; }, function (d) { return proj([d.lo, d.la])[1]; });
-    var n = DATA.filter(ok).length;
-    document.getElementById('cap').textContent = REGIONS[state.region].label + ' · ' + n + (n === 1 ? ' race' : ' races');
+  // The map: one projection, a real pan and zoom (d3-zoom), and races that sit close together merge into a numbered bubble that
+  // opens as you zoom in. Races that share a spot (nine start in Lillehammer) fan out in a ring once zoomed in far enough.
+  var MW = 960, MH = 470, MAXK = 40, RING_K = 14, CLUSTER_PX = 30;
+  var map = { proj: null, T: null, z: null, w: 0, h: 0 };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mapGroups() {
+    var G = window.CadenceGeo;
+    var narrow = (svg.clientWidth || 960) < 640;
+    MW = narrow ? 520 : 960; MH = narrow ? 440 : 470;
+    svg.setAttribute('viewBox', '0 0 ' + MW + ' ' + MH); svg.innerHTML = '';
+    map.proj = G.geoNaturalEarth1().fitExtent([[6, 6], [MW - 6, MH - 6]], { type: 'Sphere' });
+    var landG = node('g', {}, svg);
+    var path = G.geoPath(map.proj);
+    node('path', { 'class': 'land', 'vector-effect': 'non-scaling-stroke', d: path(G.feature(land, land.objects.land)) }, landG);
+    // Country borders (Natural Earth, public domain), drawn as one thin line that keeps its width as you zoom.
+    if (land.objects.countries) node('path', { 'class': 'borders', 'vector-effect': 'non-scaling-stroke', d: path(G.mesh(land, land.objects.countries, function (a, b) { return a !== b; })) }, landG);
+    var dotsG = node('g', {}, svg);
+    map.landG = landG; map.dotsG = dotsG;
+    map.z = G.zoom().scaleExtent([1, MAXK]).translateExtent([[0, 0], [MW, MH]]).extent([[0, 0], [MW, MH]])
+      // Wheel zoom only with Ctrl or the Command key (a trackpad pinch sends the same), so the page still scrolls under the pointer; touch keeps scrolling the page.
+      .filter(function (e) { return e.type === 'wheel' ? (e.ctrlKey || e.metaKey) : (!e.button && e.pointerType !== 'touch' && e.type !== 'touchstart'); })
+      .on('zoom', function (e) {
+        map.T = e.transform;
+        if (e.sourceEvent) state.region = 'custom';
+        paintMap();
+      });
+    G.select(svg).call(map.z).on('dblclick.zoom', null);
+    map.T = G.zoomIdentity;
   }
+  function screenPt(d) { var p = map.proj([d.lo, d.la]); return map.T.apply(p); }
+  function clusterRaces(list) {
+    var out = [], used = {}, pts = list.map(screenPt), R = CLUSTER_PX * mapPx();
+    for (var i = 0; i < list.length; i++) {
+      if (used[i]) continue; used[i] = 1;
+      var m = [i];
+      for (var j = i + 1; j < list.length; j++) {
+        if (used[j]) continue;
+        var dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
+        if (dx * dx + dy * dy < R * R) { m.push(j); used[j] = 1; }
+      }
+      var cx = 0, cy = 0; m.forEach(function (k) { cx += pts[k][0]; cy += pts[k][1]; });
+      out.push({ items: m.map(function (k) { return list[k]; }), x: cx / m.length, y: cy / m.length });
+    }
+    return out;
+  }
+  function mapPx() { return MW / (svg.clientWidth || MW); }
+  function paintMap() {
+    var k = map.T.k, t = 'translate(' + map.T.x + ',' + map.T.y + ') scale(' + k + ')';
+    map.landG.setAttribute('transform', t);
+    Array.prototype.forEach.call(document.querySelectorAll('#regions .chip'), function (b) { b.setAttribute('aria-pressed', String(state.region === b.getAttribute('data-region'))); });
+    map.dotsG.innerHTML = '';
+    var px = mapPx(), list = DATA.filter(ok), cl = clusterRaces(list), rad = 6 * px, side = rad * 1.75;
+    if (k >= RING_K) {
+      var ex = [];
+      cl.forEach(function (c) {
+        if (c.items.length === 1) { ex.push(c); return; }
+        var n = c.items.length, r = rad * 2.6 + n * 2.2;
+        c.items.forEach(function (d, i) {
+          var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+          ex.push({ items: [d], x: c.x + r * Math.cos(a), y: c.y + r * Math.sin(a), ring: true });
+        });
+      });
+      cl = ex;
+    }
+    cl.forEach(function (c) {
+      var g = node('g', { 'class': 'pt', tabindex: 0, role: 'button' }, map.dotsG);
+      if (c.items.length === 1) {
+        var d = c.items[0], sel = d.id === state.sel;
+        var attrs = { fill: fill(d.t), 'fill-opacity': 0.92, stroke: sel ? 'var(--text)' : 'var(--surface)', 'stroke-width': (sel ? 2.5 : 1) * px };
+        if (d.t === 'run') node('circle', Object.assign({ cx: c.x, cy: c.y, r: rad }, attrs), g);
+        else node('rect', Object.assign({ x: c.x - side / 2, y: c.y - side / 2, width: side, height: side, rx: side * 0.2 }, attrs), g);
+        g.setAttribute('aria-label', d.n + ', ' + d.l + ', ' + (d.t === 'run' ? 'run' : 'ride') + ', ' + num(d.k, 1) + ' kilometres, ' + num(d.g) + ' metres of climbing');
+        var ti = node('title', {}, g); ti.textContent = d.n + ' · ' + d.l;
+        g.addEventListener('click', function () { state.sel = d.id; showDetail(); paintMap(); });
+      } else {
+        var r = rad * 1.6 + Math.min(rad * 1.5, Math.sqrt(c.items.length) * 1.6 * px);
+        node('circle', { cx: c.x, cy: c.y, r: r, fill: 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 2 * px }, g);
+        var tx = node('text', { x: c.x, y: c.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 12.5 * px, 'font-weight': 700 }, g);
+        tx.style.fill = 'var(--on-accent)'; tx.textContent = c.items.length;
+        g.setAttribute('aria-label', c.items.length + ' races here, zoom in');
+        var tc = node('title', {}, g); tc.textContent = c.items.length + ' races here · select to zoom in';
+        g.addEventListener('click', function () { zoomToRaces(c.items); });
+      }
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+    });
+    var n = list.length;
+    document.getElementById('cap').textContent = n + (n === 1 ? ' race' : ' races') + ' · ' + cl.length + (cl.length === 1 ? ' dot' : ' dots and bubbles');
+    paintScale();
+  }
+  function paintScale() {
+    var G = window.CadenceGeo, q0 = map.proj.invert(map.T.invert([MW / 2, MH / 2])), q1 = map.proj.invert(map.T.invert([MW / 2 + 100, MH / 2]));
+    var per100 = q0 && q1 ? G.geoDistance(q0, q1) * 6371 : 0, el = document.getElementById('mapscale');
+    if (!per100) { el.innerHTML = ''; return; }
+    var nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000], km = 1;
+    nice.forEach(function (v) { if (v <= per100) km = v; });
+    var px = km / per100 * 100 / mapPx();
+    el.innerHTML = '<b style="width:' + Math.max(18, Math.round(px)) + 'px"></b>' + num(km) + ' km (' + num(km * 0.621371) + ' mi)';
+  }
+  function flyTo(transform) {
+    var G = window.CadenceGeo;
+    if (reduce) G.select(svg).call(map.z.transform, transform);
+    else G.select(svg).transition().duration(650).call(map.z.transform, transform);
+  }
+  function boxTransform(xs, ys, pad) {
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var dx = Math.max(x1 - x0, 1), dy = Math.max(y1 - y0, 1), k = Math.min(MAXK, Math.max(1, pad / Math.max(dx / MW, dy / MH)));
+    if (dx < 2 && dy < 2) k = Math.max(k, RING_K + 2);
+    k = Math.min(MAXK, k);
+    return window.CadenceGeo.zoomIdentity.translate(MW / 2 - k * (x0 + x1) / 2, MH / 2 - k * (y0 + y1) / 2).scale(k);
+  }
+  function zoomToRaces(items) {
+    if (!items.length) { flyTo(window.CadenceGeo.zoomIdentity); return; }
+    var ps = items.map(function (d) { return map.proj([d.lo, d.la]); });
+    state.region = 'custom';
+    flyTo(boxTransform(ps.map(function (p) { return p[0]; }), ps.map(function (p) { return p[1]; }), 0.8));
+  }
+  function zoomToRegion(key) {
+    state.region = key;
+    if (key === 'world') { flyTo(window.CadenceGeo.zoomIdentity); return; }
+    var b = REGIONS[key].box, ps = [[b[0][0], b[0][1]], [b[1][0], b[0][1]], [b[1][0], b[1][1]], [b[0][0], b[1][1]]].map(function (c) { return map.proj(c); });
+    flyTo(boxTransform(ps.map(function (p) { return p[0]; }), ps.map(function (p) { return p[1]; }), 0.96));
+  }
+  function drawMap() {
+    var G = window.CadenceGeo;
+    if (!land || !G) { svg.innerHTML = ''; text(svg, MW / 2, MH / 2, 'Loading the map…', { 'text-anchor': 'middle', 'font-size': 14 }); return; }
+    if (!map.z || !map.landG || !map.landG.parentNode) { mapGroups(); }
+    paintMap();
+  }
+  function leaveMap() { if (map.z && window.CadenceGeo) window.CadenceGeo.select(svg).on('.zoom', null); map.z = null; map.landG = null; map.T = null; }
   function ticks(max, step) { var a = []; for (var v = 0; v <= max; v += step) a.push(v); return a; }
   function drawClimb() {
+    leaveMap();
     var W = 960, H = 430, m = { l: 56, r: 18, t: 14, b: 44 };
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '';
     var maxK = Math.ceil(Math.max.apply(null, DATA.map(function (d) { return d.k; })) / 50) * 50;
@@ -367,6 +492,7 @@
     document.getElementById('cap').textContent = 'Climbing against distance · ' + DATA.filter(ok).length + ' races';
   }
   function drawSeason() {
+    leaveMap();
     var months = DATA.map(function (d) { return d.d.slice(0, 7); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
     var W = 960, colW = (W - 20) / months.length, step = 15, per = {};
     DATA.forEach(function (d) { var k = d.d.slice(0, 7); per[k] = (per[k] || 0) + 1; });
@@ -394,13 +520,14 @@
       return '<button class="chip" type="button" data-region="' + k + '" aria-pressed="' + (state.region === k) + '">' + REGIONS[k].label + '</button>';
     }).join('');
     Array.prototype.forEach.call(el.querySelectorAll('.chip'), function (b) {
-      b.addEventListener('click', function () { state.region = b.getAttribute('data-region'); render(); });
+      b.addEventListener('click', function () { zoomToRegion(b.getAttribute('data-region')); render(); });
     });
   }
   function render() {
     Array.prototype.forEach.call(document.querySelectorAll('.chip[data-g]'), function (b) { b.setAttribute('aria-pressed', String(state[b.getAttribute('data-g')] === b.getAttribute('data-v'))); });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === state.view)); });
     drawRegions();
+    var ctl = document.getElementById('mapctl'), sc = document.getElementById('mapscale'); if (ctl) ctl.style.display = state.view === 'map' ? 'flex' : 'none'; if (sc) sc.style.display = state.view === 'map' ? 'flex' : 'none'; var lg = document.getElementById('legcl'); if (lg) lg.style.display = state.view === 'map' ? '' : 'none'; var hn = document.getElementById('maphint'); if (hn) hn.style.display = state.view === 'map' ? '' : 'none';
     ({ map: drawMap, climb: drawClimb, season: drawSeason })[state.view]();
     showDetail();
   }
@@ -410,13 +537,18 @@
       var s = DATA.filter(function (o) { return o.id === state.sel; })[0];
       if (s && !ok(s)) state.sel = null;
       render();
+      if (state.view === 'map' && map.z) zoomToRaces(DATA.filter(ok));
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
     b.addEventListener('click', function () { state.view = b.getAttribute('data-v'); render(); });
   });
   var lastW = svg.clientWidth;
-  window.addEventListener('resize', function () { if (svg.clientWidth !== lastW) { lastW = svg.clientWidth; render(); } });
+  window.addEventListener('resize', function () { if (svg.clientWidth !== lastW) { lastW = svg.clientWidth; leaveMap(); render(); } });
+  function zoomBy(f) { if (state.view === 'map' && map.z) { state.region = 'custom'; var G = window.CadenceGeo; (reduce ? G.select(svg) : G.select(svg).transition().duration(250)).call(map.z.scaleBy, f); } }
+  document.getElementById('zin').addEventListener('click', function () { zoomBy(1.8); });
+  document.getElementById('zout').addEventListener('click', function () { zoomBy(1 / 1.8); });
+  document.getElementById('fit').addEventListener('click', function () { if (map.z) { zoomToRaces(DATA.filter(ok)); render(); } });
   themeLinks();
   render();
   fetch('/races/land.json').then(function (r) { return r.json(); }).then(function (j) { land = j; render(); }).catch(function () {
