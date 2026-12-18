@@ -255,6 +255,18 @@
   var NS = 'http://www.w3.org/2000/svg';
   var DATA = JSON.parse(document.getElementById('races-data').textContent);
   var GO = 'https://go.cadencesports.ca/race/';
+  // The race pages live on another address and cannot read this site's saved Light or Dark choice, so when the reader has
+  // picked one with the toggle it travels in the link (?theme=light or ?theme=dark). With the system setting, links stay plain.
+  function themeQuery() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return t === 'light' || t === 'dark' ? '?theme=' + t : '';
+  }
+  function themeLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="' + GO + '"]'), function (a) {
+      a.setAttribute('href', a.getAttribute('href').split('?')[0] + themeQuery());
+    });
+  }
+  new MutationObserver(themeLinks).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var REGIONS = {
     world: { label: 'World' },
@@ -295,7 +307,7 @@
       return;
     }
     el.innerHTML = '<div><b>' + esc(x.n) + '</b><div class="m">' + fmtDate(x.d) + ' · ' + esc(x.l) + ' · ' + num(x.k, 1) + ' km (' + num(x.k * 0.621371, 1) +
-      ' mi) · ' + num(x.g) + ' m (' + num(x.g * 3.28084) + ' ft) climbing · ' + (x.t === 'run' ? 'Run' : 'Ride') + '</div></div><a class="btn" href="' + GO + encodeURIComponent(x.id) + '">Open race facts</a>';
+      ' mi) · ' + num(x.g) + ' m (' + num(x.g * 3.28084) + ' ft) climbing · ' + (x.t === 'run' ? 'Run' : 'Ride') + '</div></div><a class="btn" href="' + GO + encodeURIComponent(x.id) + themeQuery() + '">Open race facts</a>';
   }
   // Dots keep at least a 4.5px radius on screen, so a phone-width map still has tappable dots.
   function dotRadius() { return Math.max(5.5, 4.5 * 960 / (svg.clientWidth || 960)); }
@@ -405,6 +417,7 @@
   });
   var lastW = svg.clientWidth;
   window.addEventListener('resize', function () { if (svg.clientWidth !== lastW) { lastW = svg.clientWidth; render(); } });
+  themeLinks();
   render();
   fetch('/races/land.json').then(function (r) { return r.json(); }).then(function (j) { land = j; render(); }).catch(function () {
     if (state.view === 'map') { svg.innerHTML = ''; text(svg, 480, 235, 'The map could not load. The list below has every race.', { 'text-anchor': 'middle', 'font-size': 14 }); }
